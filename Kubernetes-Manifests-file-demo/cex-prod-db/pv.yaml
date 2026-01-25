@@ -5,7 +5,7 @@ metadata:
   namespace: three-tier
 spec:
   capacity: 
-    storage: 1Gi
+    storage: 1.1Gi
   volumeMode: Filesystem
   accessModes:
     - ReadWriteOnce
