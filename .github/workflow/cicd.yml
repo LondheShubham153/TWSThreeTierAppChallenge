@@ -1,0 +1,85 @@
+name: Frontend & Backend CI/CD to ECR
+
+on:
+  push:
+    branches:
+      - main
+
+    paths:
+      - 'frontend/**'
+      - 'backend/**'
+
+jobs:
+
+  # =========================
+  # FRONTEND PIPELINE
+  # =========================
+  frontend-build-push:
+    if: contains(github.event.head_commit.modified, 'frontend/')
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v3
+
+      - name: Configure AWS Credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: us-east-1
+
+      - name: Login to ECR
+        run: |
+          aws ecr get-login-password --region us-east-1 | \
+          docker login --username AWS --password-stdin 077419561607.dkr.ecr.us-east-1.amazonaws.com
+
+      - name: Build Frontend Image
+        run: |
+          docker build -t frontendapp ./frontend
+
+      - name: Tag Frontend Image
+        run: |
+          docker tag frontendapp:latest \
+          077419561607.dkr.ecr.us-east-1.amazonaws.com/frontendapp:latest
+
+      - name: Push Frontend Image
+        run: |
+          docker push 077419561607.dkr.ecr.us-east-1.amazonaws.com/frontendapp:latest
+
+
+  # =========================
+  # BACKEND PIPELINE
+  # =========================
+  backend-build-push:
+    if: contains(github.event.head_commit.modified, 'backend/')
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v3
+
+      - name: Configure AWS Credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: us-east-1
+
+      - name: Login to ECR
+        run: |
+          aws ecr get-login-password --region us-east-1 | \
+          docker login --username AWS --password-stdin 077419561607.dkr.ecr.us-east-1.amazonaws.com
+
+      - name: Build Backend Image
+        run: |
+          docker build -t backendapp ./backend
+
+      - name: Tag Backend Image
+        run: |
+          docker tag backendapp:latest \
+          077419561607.dkr.ecr.us-east-1.amazonaws.com/backendapp:latest
+
+      - name: Push Backend Image
+        run: |
+          docker push 077419561607.dkr.ecr.us-east-1.amazonaws.com/backendapp:latest
