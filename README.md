@@ -76,7 +76,14 @@ Internet → Frontend (nginx) → Backend (Node.js) → MongoDB
 - Multi-node pod scheduling
 
 ## Screenshots
-[add your screenshots here]
+<img width="1920" height="1080" alt="Screenshot_2026-08-13_01-54-13" src="https://github.com/user-attachments/assets/282f4aab-35b5-41cd-b0f8-592a120538a6" />
+<img width="1920" height="1080" alt="Screenshot_2026-08-13_01-54-55" src="https://github.com/user-attachments/assets/98cad6df-97e5-4a89-96c1-aea59a0a5c7f" />
+<img width="1920" height="1080" alt="Screenshot_2026-08-13_01-56-07" src="https://github.com/user-attachments/assets/b506f427-4d05-433e-a5c4-4097333a8503" />
+<img width="1920" height="1080" alt="Screenshot_2026-08-13_01-56-51" src="https://github.com/user-attachments/assets/2d6fb17d-ff98-40ab-9360-ebd7c781d7a8" />
+
+
+
+
 
 ## Tech Stack
 Kubernetes | Docker | MongoDB | Node.js | React | kubectl
