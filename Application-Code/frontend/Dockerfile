@@ -1,4 +1,4 @@
-FROM node:20-alpine AS build
+FROM node:20-alpine
 WORKDIR /usr/src/app
 
 COPY package.json package-lock.json ./
@@ -7,11 +7,12 @@ RUN npm ci --ignore-scripts
 COPY public ./public
 COPY src ./src
 
-ARG REACT_APP_BACKEND_URL
-ENV REACT_APP_BACKEND_URL=$REACT_APP_BACKEND_URL
+ENV REACT_APP_BACKEND_URL=/api/tasks
+ENV DANGEROUSLY_DISABLE_HOST_CHECK=true
+ENV CI=true
 
-RUN npm run build
+RUN mkdir -p node_modules/.cache && chown -R node:node node_modules/.cache
+USER node
 
-FROM nginxinc/nginx-unprivileged:stable-alpine
-COPY --from=build /usr/src/app/build /usr/share/nginx/html
-USER nginx
+EXPOSE 3000
+CMD ["npm", "start"]
